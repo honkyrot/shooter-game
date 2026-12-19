@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://player_weapons/scatter_pellet.gd" id="1_scat"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_scat"]
+emission_enabled = true
+emission = Color(1.0, 0.45, 0.05, 1)
+emission_energy_multiplier = 6.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_scat"]
+material = SubResource("StandardMaterial3D_scat")
+radius = 0.28
+height = 0.56
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_scat"]
+radius = 0.45
+
+[node name="ScatterPellet" type="Area3D" groups=["player_projectiles"]]
+collision_layer = 2
+collision_mask = 28
+script = ExtResource("1_scat")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_scat")
+
+[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." groups=["player_projectiles"]]
+shape = SubResource("SphereShape3D_scat")
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier3D" to="." method="_on_visible_on_screen_notifier_3d_screen_exited"]

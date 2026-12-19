@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://s00cuml31nap"]
+
+[ext_resource type="Script" uid="uid://hmfkyoul1b4v" path="res://enemies/enemy_A.gd" id="1_6hige"]
+[ext_resource type="PackedScene" uid="uid://cd3up6yhgp8n4" path="res://enemies/enemy_bullet.tscn" id="2_mbj7t"]
+[ext_resource type="AudioStream" uid="uid://ub65r557sqly" path="res://assets/explosion.mp3" id="3_xlub8"]
+[ext_resource type="AudioStream" uid="uid://c8kv8y6vqb0rw" path="res://assets/laserShoot_1.wav" id="4_wy6y7"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_u6nek"]
+radius = 1.0
+
+[sub_resource type="Curve" id="Curve_5dkwr"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.9782608, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_q3dnj"]
+curve = SubResource("Curve_5dkwr")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_5dkwr"]
+angle_min = -720.0
+angle_max = 720.0
+spread = 180.0
+initial_velocity_min = 5.0
+initial_velocity_max = 10.0
+gravity = Vector3(0, 0, 0)
+damping_min = 10.0
+damping_max = 15.000001
+scale_curve = SubResource("CurveTexture_q3dnj")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ur2l7"]
+size = Vector2(0.5, 0.5)
+
+[sub_resource type="Skin" id="Skin_q3dnj"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ur2l7"]
+size = Vector3(1.3, 0.4, 1.3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ur2l7"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_q3dnj"]
+material = SubResource("StandardMaterial3D_ur2l7")
+size = Vector3(1.35, 0.1, 1.35)
+
+[node name="Enemy A" type="Area3D" unique_id=731579930 groups=["enemy"]]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_6hige")
+speed = 2.0
+enemy_bullet_scene = ExtResource("2_mbj7t")
+drop_weapon_chance = 0.01
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1067700750]
+shape = SubResource("SphereShape3D_u6nek")
+
+[node name="DeathSound" type="AudioStreamPlayer3D" parent="." unique_id=1270746499]
+stream = ExtResource("3_xlub8")
+volume_db = -15.0
+
+[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="." unique_id=487590816]
+
+[node name="DeathParticles" type="GPUParticles3D" parent="." unique_id=1812614939]
+emitting = false
+lifetime = 0.25
+process_material = SubResource("ParticleProcessMaterial_5dkwr")
+draw_pass_1 = SubResource("PlaneMesh_ur2l7")
+draw_skin = SubResource("Skin_q3dnj")
+
+[node name="ShootSound" type="AudioStreamPlayer3D" parent="." unique_id=1167785825]
+stream = ExtResource("4_wy6y7")
+volume_db = -15.0
+
+[node name="MeshHolder" type="Node3D" parent="." unique_id=752972294]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshHolder" unique_id=358156452]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 0, 0, 0)
+mesh = SubResource("BoxMesh_ur2l7")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="MeshHolder" unique_id=467416011]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 0, 0, 0)
+mesh = SubResource("BoxMesh_q3dnj")
+skeleton = NodePath("../..")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="screen_entered" from="VisibleOnScreenNotifier3D" to="." method="_on_visible_on_screen_notifier_3d_screen_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier3D" to="." method="_on_visible_on_screen_notifier_3d_screen_exited"]

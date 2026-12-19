@@ -1,0 +1,361 @@
+[gd_scene format=3 uid="uid://olikb7fpbh0y"]
+
+[ext_resource type="Script" uid="uid://dwaqv4lhyttqb" path="res://player/hud.gd" id="1_2e3ur"]
+[ext_resource type="Texture2D" uid="uid://bg2uejnx4hx88" path="res://assets/1x1 Pixel.png" id="1_2mhk3"]
+[ext_resource type="FontFile" uid="uid://bwl8ykfxd2ihh" path="res://assets/JETBRAINSMONO-REGULAR.TTF" id="3_6lbh3"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_6lbh3"]
+font = ExtResource("3_6lbh3")
+font_size = 32
+font_color = Color(1, 1, 1, 0.34509805)
+
+[sub_resource type="LabelSettings" id="LabelSettings_noril"]
+font = ExtResource("3_6lbh3")
+font_size = 32
+font_color = Color(1, 1, 1, 0.34509805)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2tfq1"]
+font = ExtResource("3_6lbh3")
+font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_qohvp"]
+font = ExtResource("3_6lbh3")
+font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_55pcc"]
+font = ExtResource("3_6lbh3")
+font_size = 128
+outline_size = 8
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_banner"]
+font = ExtResource("3_6lbh3")
+font_size = 48
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[node name="HUD" type="CanvasLayer" unique_id=1288859473]
+process_mode = 3
+script = ExtResource("1_2e3ur")
+
+[node name="ShieldBarTween" type="TextureProgressBar" parent="." unique_id=1263363448]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -128.0
+offset_top = -64.0
+offset_right = 128.0
+offset_bottom = -32.0
+grow_horizontal = 2
+grow_vertical = 0
+pivot_offset = Vector2(128, 8)
+pivot_offset_ratio = Vector2(0, 3)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+step = 0.1
+value = 20.0
+fill_mode = 6
+nine_patch_stretch = true
+texture_under = ExtResource("1_2mhk3")
+texture_progress = ExtResource("1_2mhk3")
+tint_under = Color(0.19215687, 0.19215687, 0.19215687, 0)
+tint_over = Color(1, 1, 1, 0)
+
+[node name="ShieldBar" type="TextureProgressBar" parent="." unique_id=10713012]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -128.0
+offset_top = -64.0
+offset_right = 128.0
+offset_bottom = -32.0
+grow_horizontal = 2
+grow_vertical = 0
+pivot_offset = Vector2(128, 8)
+pivot_offset_ratio = Vector2(0, 3)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+step = 0.1
+value = 100.0
+fill_mode = 6
+nine_patch_stretch = true
+texture_under = ExtResource("1_2mhk3")
+texture_progress = ExtResource("1_2mhk3")
+tint_under = Color(0.19215687, 0.19215687, 0.19215687, 0.39215687)
+tint_over = Color(1, 1, 1, 0)
+tint_progress = Color(0.15294118, 0.8862745, 1, 1)
+
+[node name="HealthBarTween" type="TextureProgressBar" parent="." unique_id=1710215417]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -128.0
+offset_top = -56.0
+offset_right = 128.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+pivot_offset = Vector2(128, 8)
+pivot_offset_ratio = Vector2(0, 3)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+step = 0.1
+value = 100.0
+fill_mode = 6
+nine_patch_stretch = true
+texture_under = ExtResource("1_2mhk3")
+texture_progress = ExtResource("1_2mhk3")
+tint_under = Color(0.19215687, 0.19215687, 0.19215687, 0)
+tint_over = Color(1, 1, 1, 0)
+tint_progress = Color(1, 0, 0, 1)
+
+[node name="HealthBar" type="TextureProgressBar" parent="." unique_id=1451277075]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -128.0
+offset_top = -56.0
+offset_right = 128.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+pivot_offset = Vector2(128, 8)
+pivot_offset_ratio = Vector2(0, 3)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+step = 0.1
+value = 100.0
+fill_mode = 6
+nine_patch_stretch = true
+texture_under = ExtResource("1_2mhk3")
+texture_progress = ExtResource("1_2mhk3")
+tint_under = Color(0.19215687, 0.19215687, 0.19215687, 0)
+tint_over = Color(1, 1, 1, 0)
+tint_progress = Color(0.7806912, 1, 0.75936764, 1)
+
+[node name="ScoreLabelText" type="Label" parent="." unique_id=931813383]
+offset_right = 116.0
+offset_bottom = 43.0
+text = "SCORE"
+label_settings = SubResource("LabelSettings_6lbh3")
+
+[node name="GrazeLabelText" type="Label" parent="." unique_id=201198749]
+offset_left = 303.0
+offset_right = 419.0
+offset_bottom = 43.0
+text = "GRAZE"
+label_settings = SubResource("LabelSettings_noril")
+
+[node name="LevelText" type="Label" parent="." unique_id=803009603]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -58.0
+offset_right = 58.0
+offset_bottom = 43.0
+grow_horizontal = 2
+text = "LEVEL"
+label_settings = SubResource("LabelSettings_6lbh3")
+horizontal_alignment = 1
+
+[node name="WeaponPowerText" type="Label" parent="." unique_id=111942585]
+offset_top = 85.0
+offset_right = 116.0
+offset_bottom = 128.0
+text = "PWR"
+label_settings = SubResource("LabelSettings_6lbh3")
+
+[node name="DEBUG_StateText" type="Label" parent="." unique_id=1391053844]
+visible = false
+offset_left = 303.0
+offset_right = 412.0
+offset_bottom = 43.0
+text = "STATE"
+label_settings = SubResource("LabelSettings_6lbh3")
+
+[node name="LivesText" type="Label" parent="." unique_id=456725799]
+offset_top = 42.0
+offset_right = 116.0
+offset_bottom = 85.0
+text = "LIVES"
+label_settings = SubResource("LabelSettings_6lbh3")
+
+[node name="ScoreLabel" type="Label" parent="." unique_id=1559705243]
+offset_left = 116.0
+offset_right = 303.0
+offset_bottom = 43.0
+text = "0"
+label_settings = SubResource("LabelSettings_2tfq1")
+
+[node name="GrazeLabel" type="Label" parent="." unique_id=1146075240]
+offset_left = 419.0
+offset_right = 606.0
+offset_bottom = 43.0
+text = "0"
+label_settings = SubResource("LabelSettings_qohvp")
+
+[node name="DEBUG_StateLabel" type="Label" parent="." unique_id=242985380]
+visible = false
+offset_left = 412.0
+offset_right = 599.0
+offset_bottom = 43.0
+text = "0"
+label_settings = SubResource("LabelSettings_2tfq1")
+
+[node name="LivesLabel" type="Label" parent="." unique_id=715331498]
+offset_left = 116.0
+offset_top = 42.0
+offset_right = 303.0
+offset_bottom = 85.0
+text = "3"
+label_settings = SubResource("LabelSettings_2tfq1")
+
+[node name="LevelLabel" type="Label" parent="." unique_id=1500939403]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -94.0
+offset_top = 42.0
+offset_right = 93.0
+offset_bottom = 85.0
+grow_horizontal = 2
+text = "1-1"
+label_settings = SubResource("LabelSettings_2tfq1")
+horizontal_alignment = 1
+
+[node name="BannerLabel" type="Label" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -560.0
+offset_top = -120.0
+offset_right = 560.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "SECTOR 1"
+label_settings = SubResource("LabelSettings_banner")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WeaponPowerLabel" type="Label" parent="." unique_id=161628704]
+offset_left = 116.0
+offset_top = 79.0
+offset_right = 303.0
+offset_bottom = 122.0
+text = "1"
+label_settings = SubResource("LabelSettings_2tfq1")
+
+[node name="WeaponText" type="Label" parent="."]
+offset_top = 128.0
+offset_right = 116.0
+offset_bottom = 171.0
+text = "WPN"
+label_settings = SubResource("LabelSettings_6lbh3")
+
+[node name="WeaponLabel" type="Label" parent="."]
+offset_left = 116.0
+offset_top = 128.0
+offset_right = 303.0
+offset_bottom = 171.0
+text = "BULLET"
+label_settings = SubResource("LabelSettings_2tfq1")
+
+[node name="BombText" type="Label" parent="."]
+offset_top = 171.0
+offset_right = 116.0
+offset_bottom = 214.0
+text = "BOMB"
+label_settings = SubResource("LabelSettings_6lbh3")
+
+[node name="BombLabel" type="Label" parent="."]
+offset_left = 116.0
+offset_top = 171.0
+offset_right = 303.0
+offset_bottom = 214.0
+text = "2"
+label_settings = SubResource("LabelSettings_2tfq1")
+
+[node name="Button" type="Button" parent="." unique_id=1902578392]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -92.0
+offset_top = 176.0
+offset_right = 94.0
+offset_bottom = 224.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "START"
+
+[node name="MenuLabel" type="Label" parent="." unique_id=382948946]
+offset_left = 501.0
+offset_top = 287.0
+offset_right = 1423.0
+offset_bottom = 457.0
+text = "shooter game"
+label_settings = SubResource("LabelSettings_55pcc")
+horizontal_alignment = 1
+
+[node name="ControlsLabel" type="Label" parent="."]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 48.0
+offset_top = -230.0
+offset_right = 520.0
+offset_bottom = -36.0
+grow_vertical = 0
+text = "CONTROLS
+ARROW KEYS   MOVE
+Z   SHOOT
+X   BOMB
+SHIFT   FOCUS"
+label_settings = SubResource("LabelSettings_2tfq1")
+
+[node name="HighScoreText" type="Label" parent="."]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -360.0
+offset_top = -150.0
+offset_right = -48.0
+offset_bottom = -104.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "HIGH SCORE"
+label_settings = SubResource("LabelSettings_6lbh3")
+horizontal_alignment = 2
+
+[node name="HighScoreLabel" type="Label" parent="."]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -360.0
+offset_top = -102.0
+offset_right = -48.0
+offset_bottom = -42.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "0"
+label_settings = SubResource("LabelSettings_2tfq1")
+horizontal_alignment = 2
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

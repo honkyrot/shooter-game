@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dt0obkcoqygk5"]
+
+[ext_resource type="Script" uid="uid://d2ru88e5ji3qf" path="res://pickups/pickups.gd" id="1_e688c"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_vlr6v"]
+radius = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e688c"]
+albedo_color = Color(0, 1, 0, 1)
+
+[sub_resource type="PrismMesh" id="PrismMesh_w0ydi"]
+material = SubResource("StandardMaterial3D_e688c")
+
+[node name="Health Pickup" type="Area3D" unique_id=661700593 groups=["pickups"]]
+collision_layer = 0
+script = ExtResource("1_e688c")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1091358219]
+shape = SubResource("SphereShape3D_vlr6v")
+
+[node name="MeshHolder" type="Node3D" parent="." unique_id=845569799]
+
+[node name="MeshHealth" type="MeshInstance3D" parent="MeshHolder" unique_id=1350110262]
+visible = false
+mesh = SubResource("PrismMesh_w0ydi")
+skeleton = NodePath("../..")
+
+[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="." unique_id=692078272]
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier3D" to="." method="_on_visible_on_screen_notifier_3d_screen_exited"]

@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://q1e3geqh1kgv"]
+
+[ext_resource type="Script" uid="uid://pki6i0844ydi" path="res://enemies/enemy_laser_beam.gd" id="1_edsbc"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ywld1"]
+emission_enabled = true
+emission = Color(1.8247963, 0, 0, 1)
+emission_energy_multiplier = 10.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_jjyfa"]
+material = SubResource("StandardMaterial3D_ywld1")
+size = Vector3(0.2, 80, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_edsbc"]
+transparency = 1
+albedo_color = Color(1, 0, 0, 0)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_5gn8c"]
+material = SubResource("StandardMaterial3D_edsbc")
+size = Vector2(80, 0.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ljb4t"]
+size = Vector3(80, 0.25, 0.25)
+
+[node name="Laser Beam" type="Area3D" unique_id=1497712276 groups=["enemy_projectiles"]]
+collision_layer = 8
+collision_mask = 17
+script = ExtResource("1_edsbc")
+
+[node name="ActualLaser" type="MeshInstance3D" parent="." unique_id=2138901958]
+transform = Transform3D(-4.371139e-08, -1, -3.934025e-08, 0, -4.371139e-08, 0.9, -1, 4.371139e-08, 1.7196169e-15, 40, 0, 0)
+visible = false
+mesh = SubResource("BoxMesh_jjyfa")
+skeleton = NodePath("")
+
+[node name="TargetingLaser" type="MeshInstance3D" parent="." unique_id=962156502]
+transform = Transform3D(-1, 4.371138e-08, -3.934025e-08, 4.371138e-08, 1, 1.2218611e-29, 4.3711385e-08, -1.9106853e-15, -0.9, 40, 0, 0)
+mesh = SubResource("PlaneMesh_5gn8c")
+skeleton = NodePath("")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=514607390]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 0)
+shape = SubResource("BoxShape3D_ljb4t")

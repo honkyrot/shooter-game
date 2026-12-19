@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://cd3up6yhgp8n4"]
+
+[ext_resource type="Script" uid="uid://b05bcqc07dla5" path="res://enemies/enemy_bullet.gd" id="1_sowjn"]
+
+[sub_resource type="PlaceholderMaterial" id="PlaceholderMaterial_ix5y7"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ix5y7"]
+next_pass = SubResource("PlaceholderMaterial_ix5y7")
+emission_enabled = true
+emission = Color(18.892157, 0, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_lp143"]
+material = SubResource("StandardMaterial3D_ix5y7")
+radius = 3.0
+height = 6.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ix5y7"]
+radius = 0.2
+
+[node name="Kinetic Bullet" type="Area3D" unique_id=1497712276 groups=["enemy_projectiles"]]
+collision_layer = 8
+collision_mask = 17
+script = ExtResource("1_sowjn")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2138901958]
+transform = Transform3D(-4.3711372e-09, -0.09999998, -3.9340255e-09, 0, -4.3711372e-09, 0.09, -0.099999964, 4.371138e-09, 4.9170596e-16, 0, 0, 0)
+mesh = SubResource("SphereMesh_lp143")
+skeleton = NodePath("")
+
+[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="." unique_id=1316503884]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=514607390 groups=["enemy_projectiles"]]
+shape = SubResource("SphereShape3D_ix5y7")
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier3D" to="." method="_on_visible_on_screen_notifier_3d_screen_exited"]

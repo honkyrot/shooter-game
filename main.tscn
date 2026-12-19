@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://ia6s8n5r58un"]
+
+[ext_resource type="Script" uid="uid://cf8n6sberxgvd" path="res://main.gd" id="1_272bh"]
+[ext_resource type="PackedScene" uid="uid://bwn2ysjp8w3aj" path="res://player/player.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://c2vxcqbote43x" path="res://player/player_camera.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://b6jl3ro184swc" path="res://player_weapons/kinetic_bullet.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://olikb7fpbh0y" path="res://player/hud.tscn" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://bgcjp3iipm28n" path="res://game/enemy_spawner.tscn" id="6_7mycd"]
+[ext_resource type="AudioStream" uid="uid://bpg7nqhoka3jw" path="res://assets/electronic_beep.mp3" id="7_272bh"]
+[ext_resource type="AudioStream" uid="uid://cm2vkiir0ns57" path="res://assets/Blue Danube by Strauss.mp3" id="9_kek77"]
+[ext_resource type="Texture2D" uid="uid://cv5r4cq0p61m0" path="res://assets/seamless space.png" id="10_space"]
+[ext_resource type="Script" uid="uid://0lgvxhoik7w8" path="res://game/space_background.gd" id="11_bgscr"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1bvp3"]
+sky_horizon_color = Color(0.5200047, 0.5176264, 0.6178348, 1)
+ground_bottom_color = Color(0.07854191, 2.8854385e-05, 0.3048626, 1)
+ground_horizon_color = Color(0.5200047, 0.5176264, 0.6178348, 1)
+energy_multiplier = 0.65
+
+[sub_resource type="Sky" id="Sky_lquwl"]
+sky_material = SubResource("ProceduralSkyMaterial_1bvp3")
+
+[sub_resource type="Environment" id="Environment_7mycd"]
+background_mode = 2
+sky = SubResource("Sky_lquwl")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_space"]
+shading_mode = 0
+albedo_color = Color(0.32, 0.36, 0.45, 1)
+albedo_texture = ExtResource("10_space")
+uv1_scale = Vector3(4, 4, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_space"]
+material = SubResource("StandardMaterial3D_space")
+size = Vector2(120, 120)
+
+[node name="Main" type="Node3D" unique_id=382740071]
+script = ExtResource("1_272bh")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2010288009]
+environment = SubResource("Environment_7mycd")
+
+[node name="SpaceBackground" type="MeshInstance3D" parent="." unique_id=1804438867]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, -12, 0)
+mesh = SubResource("PlaneMesh_space")
+script = ExtResource("11_bgscr")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1760421415]
+transform = Transform3D(0.53877074, -0.8424524, -3.6824765e-08, 0, -4.371139e-08, 1, -0.8424524, -0.53877074, -2.3550417e-08, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Player" parent="." unique_id=1654306930 instance=ExtResource("1_ig7tw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.803093, 0, -0.02360551)
+primary_weapon_scene = ExtResource("2_h2yge")
+
+[node name="PlayerCamera" parent="." unique_id=34308490 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-4.371139e-08, 1, 2.9802319e-08, 0, -2.9802319e-08, 1, 1, 4.371139e-08, 1.3027008e-15, 0, 20, 0)
+
+[node name="HUD" parent="." unique_id=1288859473 instance=ExtResource("5_lquwl")]
+
+[node name="EnemySpawner" parent="." unique_id=844125746 instance=ExtResource("6_7mycd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 0)
+
+[node name="NextWaveSound" type="AudioStreamPlayer" parent="." unique_id=98808963]
+stream = ExtResource("7_272bh")
+volume_db = -10.0
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1098659855]
+stream = ExtResource("9_kek77")
+volume_db = -20.0
+autoplay = true
+
+[connection signal="start_next_level" from="." to="HUD" method="_on_main_start_next_level"]
+[connection signal="start_next_level" from="." to="EnemySpawner" method="_on_main_start_next_level"]
+[connection signal="DEBUG_STATE_CHANGE" from="Player" to="HUD" method="_on_player_debug_state_change"]
+[connection signal="bombs_changed" from="Player" to="HUD" method="_on_player_bombs_changed"]
+[connection signal="grazed" from="Player" to="HUD" method="_on_player_grazed"]
+[connection signal="health_changed" from="Player" to="HUD" method="_on_player_health_changed"]
+[connection signal="lives_changed" from="Player" to="HUD" method="_on_player_lives_changed"]
+[connection signal="weapon_changed" from="Player" to="HUD" method="_on_player_weapon_changed"]
+[connection signal="weapon_upgraded" from="Player" to="HUD" method="_on_player_weapon_upgraded"]
+[connection signal="all_enemies_cleared" from="EnemySpawner" to="." method="_on_enemy_spawner_all_enemies_cleared"]

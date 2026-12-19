@@ -1,0 +1,168 @@
+[gd_scene format=3 uid="uid://dt0obkcoqygk5"]
+
+[ext_resource type="Script" uid="uid://d2ru88e5ji3qf" path="res://pickups/pickups.gd" id="1_pqobm"]
+[ext_resource type="FontFile" uid="uid://bwl8ykfxd2ihh" path="res://assets/JETBRAINSMONO-REGULAR.TTF" id="2_cw1ix"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_vlr6v"]
+radius = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e688c"]
+albedo_color = Color(0, 1, 0, 1)
+
+[sub_resource type="PrismMesh" id="PrismMesh_w0ydi"]
+material = SubResource("StandardMaterial3D_e688c")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pqobm"]
+albedo_color = Color(1, 1, 0.16470589, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_877hj"]
+material = SubResource("StandardMaterial3D_pqobm")
+radius = 0.25
+height = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cw1ix"]
+albedo_color = Color(1, 1, 0, 1)
+
+[sub_resource type="TubeTrailMesh" id="TubeTrailMesh_877hj"]
+material = SubResource("StandardMaterial3D_cw1ix")
+flip_faces = true
+radial_steps = 6
+sections = 3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_stt0y"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="TextMesh" id="TextMesh_qq03t"]
+material = SubResource("StandardMaterial3D_stt0y")
+text = "G"
+font = ExtResource("2_cw1ix")
+font_size = 100
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l6ww3"]
+albedo_color = Color(1, 0, 1, 1)
+
+[sub_resource type="TubeTrailMesh" id="TubeTrailMesh_l6ww3"]
+material = SubResource("StandardMaterial3D_l6ww3")
+flip_faces = true
+radial_steps = 6
+sections = 3
+
+[sub_resource type="TextMesh" id="TextMesh_877hj"]
+material = SubResource("StandardMaterial3D_stt0y")
+text = "P"
+font = ExtResource("2_cw1ix")
+font_size = 100
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_877hj"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="TubeTrailMesh" id="TubeTrailMesh_stt0y"]
+material = SubResource("StandardMaterial3D_877hj")
+flip_faces = true
+radial_steps = 6
+sections = 3
+
+[sub_resource type="TextMesh" id="TextMesh_uv0si"]
+material = SubResource("StandardMaterial3D_stt0y")
+text = "L"
+font = ExtResource("2_cw1ix")
+font_size = 100
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_scat"]
+albedo_color = Color(1, 0.45, 0.05, 1)
+
+[sub_resource type="TubeTrailMesh" id="TubeTrailMesh_scat"]
+material = SubResource("StandardMaterial3D_scat")
+flip_faces = true
+radial_steps = 6
+sections = 3
+
+[sub_resource type="TextMesh" id="TextMesh_scat"]
+material = SubResource("StandardMaterial3D_stt0y")
+text = "S"
+font = ExtResource("2_cw1ix")
+font_size = 100
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bomb"]
+albedo_color = Color(0.2, 0.9, 1, 1)
+emission_enabled = true
+emission = Color(0.2, 0.9, 1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_bomb"]
+material = SubResource("StandardMaterial3D_bomb")
+radius = 0.45
+height = 0.9
+
+[node name="Pickup" type="Area3D" unique_id=661700593 groups=["pickups"]]
+collision_layer = 16
+collision_mask = 17
+script = ExtResource("1_pqobm")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1091358219]
+shape = SubResource("SphereShape3D_vlr6v")
+
+[node name="MeshHolder" type="Node3D" parent="." unique_id=845569799]
+
+[node name="MeshHealth" type="MeshInstance3D" parent="MeshHolder" unique_id=1350110262]
+visible = false
+mesh = SubResource("PrismMesh_w0ydi")
+skeleton = NodePath("../..")
+
+[node name="MeshPowerup" type="MeshInstance3D" parent="MeshHolder" unique_id=1168462593]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.021963567, 0, 0)
+visible = false
+mesh = SubResource("CapsuleMesh_877hj")
+skeleton = NodePath("../..")
+
+[node name="MeshWeaponKinetic" type="MeshInstance3D" parent="MeshHolder" unique_id=1092358902]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.021963567, 0, 0)
+visible = false
+mesh = SubResource("TubeTrailMesh_877hj")
+skeleton = NodePath("../..")
+
+[node name="TextMesh" type="MeshInstance3D" parent="MeshHolder/MeshWeaponKinetic" unique_id=1074525235]
+transform = Transform3D(-4.371139e-08, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, 4.371139e-08, 1.9106855e-15, 0, 0, 0)
+mesh = SubResource("TextMesh_qq03t")
+skeleton = NodePath("../../..")
+
+[node name="MeshWeaponPlasma" type="MeshInstance3D" parent="MeshHolder" unique_id=9703910]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.021963567, 0, 0)
+visible = false
+mesh = SubResource("TubeTrailMesh_l6ww3")
+skeleton = NodePath("../..")
+
+[node name="TextMesh" type="MeshInstance3D" parent="MeshHolder/MeshWeaponPlasma" unique_id=1168767167]
+transform = Transform3D(-4.371139e-08, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, 4.371139e-08, 1.9106855e-15, 0, 0, 0)
+mesh = SubResource("TextMesh_877hj")
+skeleton = NodePath("../../..")
+
+[node name="MeshWeaponLaser" type="MeshInstance3D" parent="MeshHolder" unique_id=1192908362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.021963567, 0, 0)
+visible = false
+mesh = SubResource("TubeTrailMesh_stt0y")
+skeleton = NodePath("../..")
+
+[node name="TextMesh" type="MeshInstance3D" parent="MeshHolder/MeshWeaponLaser" unique_id=911627545]
+transform = Transform3D(-4.371139e-08, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, 4.371139e-08, 1.9106855e-15, 0, 0, 0)
+mesh = SubResource("TextMesh_uv0si")
+skeleton = NodePath("../../..")
+
+[node name="MeshWeaponScatter" type="MeshInstance3D" parent="MeshHolder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.021963567, 0, 0)
+visible = false
+mesh = SubResource("TubeTrailMesh_scat")
+skeleton = NodePath("../..")
+
+[node name="TextMesh" type="MeshInstance3D" parent="MeshHolder/MeshWeaponScatter"]
+transform = Transform3D(-4.371139e-08, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, 4.371139e-08, 1.9106855e-15, 0, 0, 0)
+mesh = SubResource("TextMesh_scat")
+skeleton = NodePath("../../..")
+
+[node name="MeshBomb" type="MeshInstance3D" parent="MeshHolder"]
+visible = false
+mesh = SubResource("SphereMesh_bomb")
+skeleton = NodePath("../..")
+
+[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="." unique_id=692078272]
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier3D" to="." method="_on_visible_on_screen_notifier_3d_screen_exited"]

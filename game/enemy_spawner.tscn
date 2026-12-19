@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bgcjp3iipm28n"]
+
+[ext_resource type="Script" uid="uid://b8u6g16miam03" path="res://game/enemy_spawner.gd" id="1_eocee"]
+
+[node name="EnemySpawner" type="Node3D" unique_id=844125746]
+script = ExtResource("1_eocee")
+
+[connection signal="child_exiting_tree" from="." to="." method="_on_child_exiting_tree"]

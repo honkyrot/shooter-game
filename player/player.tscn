@@ -1,0 +1,134 @@
+[gd_scene format=3 uid="uid://bwn2ysjp8w3aj"]
+
+[ext_resource type="ArrayMesh" uid="uid://cseb1otpmaww0" path="res://player/ship-single.obj" id="1_oul6g"]
+[ext_resource type="Script" uid="uid://bpfwvj5jjqnd3" path="res://player/player.gd" id="1_rkbax"]
+[ext_resource type="AudioStream" uid="uid://cj0ifcejl1a3k" path="res://assets/kinetic_shot.mp3" id="3_g1dw6"]
+[ext_resource type="AudioStream" uid="uid://bhhy2c6nhg8ch" path="res://assets/explosion_1.wav" id="3_qjkh3"]
+[ext_resource type="Texture2D" uid="uid://co665pqe5k78j" path="res://assets/Circle Gradient 1024x1024 87.png" id="4_yw30f"]
+[ext_resource type="AudioStream" uid="uid://dvb6n362q4w56" path="res://assets/graze.mp3" id="5_g6k8r"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_qjkh3"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_boad6"]
+radius = 2.5
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_g6k8r"]
+radius = 0.6
+
+[sub_resource type="Curve" id="Curve_g6k8r"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.9782608, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_ur2l7"]
+curve = SubResource("Curve_g6k8r")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_boad6"]
+angle_min = -720.0
+angle_max = 720.0
+spread = 180.0
+initial_velocity_min = 5.0
+initial_velocity_max = 10.0
+gravity = Vector3(0, 0, 0)
+damping_min = 10.0
+damping_max = 15.000001
+scale_curve = SubResource("CurveTexture_ur2l7")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_rgyib"]
+size = Vector2(0.5, 0.5)
+
+[sub_resource type="Skin" id="Skin_hg6s5"]
+
+[node name="Player" type="CharacterBody3D" unique_id=988802873 groups=["player"]]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+collision_mask = 30
+script = ExtResource("1_rkbax")
+
+[node name="PlayerMesh" type="Node3D" parent="." unique_id=505697710]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0, 0)
+
+[node name="ShipPrimary" type="MeshInstance3D" parent="PlayerMesh" unique_id=65059524]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15677166, 0, -0.42006573)
+mesh = ExtResource("1_oul6g")
+skeleton = NodePath("../..")
+
+[node name="ShipPrimary2" type="MeshInstance3D" parent="PlayerMesh" unique_id=2119366386]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, -1.4400301, 0, -1.4200658)
+mesh = ExtResource("1_oul6g")
+skeleton = NodePath("../..")
+
+[node name="ShipPrimary3" type="MeshInstance3D" parent="PlayerMesh" unique_id=1022454274]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, -1.4400301, 0, 1.1034621)
+mesh = ExtResource("1_oul6g")
+skeleton = NodePath("../..")
+
+[node name="PlayerHitbox" type="Area3D" parent="." unique_id=1634783738 groups=["player"]]
+collision_mask = 30
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerHitbox" unique_id=742564757]
+shape = SubResource("SphereShape3D_qjkh3")
+
+[node name="Graze" type="Area3D" parent="." unique_id=706996354]
+collision_mask = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Graze" unique_id=790515608]
+shape = SubResource("SphereShape3D_boad6")
+
+[node name="Explosion" type="AudioStreamPlayer3D" parent="." unique_id=825155078]
+stream = ExtResource("3_qjkh3")
+volume_db = -9.344
+pitch_scale = 0.41
+
+[node name="ShootSound" type="AudioStreamPlayer3D" parent="." unique_id=847053557]
+stream = ExtResource("3_g1dw6")
+volume_db = -10.0
+
+[node name="GrazeSound" type="AudioStreamPlayer3D" parent="." unique_id=904682532]
+stream = ExtResource("5_g6k8r")
+volume_db = -30.0
+
+[node name="Bomb" type="AudioStreamPlayer3D" parent="." unique_id=133486240]
+
+[node name="Muzzles" type="Node3D" parent="." unique_id=1822311483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="Front" type="Marker3D" parent="Muzzles" unique_id=1213113698]
+
+[node name="Left" type="Marker3D" parent="Muzzles" unique_id=1359008318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8235109, 0, -0.4478248)
+
+[node name="Right" type="Marker3D" parent="Muzzles" unique_id=1396632001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8302878, 0, 0.46880674)
+
+[node name="EngineRight" type="Marker3D" parent="Muzzles" unique_id=677560824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.472244, 2.3841858e-07, 0.966861)
+
+[node name="EngineLeft" type="Marker3D" parent="Muzzles" unique_id=1129511421]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4714544, 0, -0.9656935)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=711750089]
+shape = SubResource("SphereShape3D_g6k8r")
+
+[node name="DamageSound" type="AudioStreamPlayer3D" parent="." unique_id=2017467233]
+
+[node name="ExplosionSprite" type="Sprite3D" parent="." unique_id=848026910]
+transform = Transform3D(1, 4.371139e-08, 4.371139e-08, -4.371139e-08, -4.371139e-08, 1, 4.371139e-08, -1, -4.3711385e-08, 0, 0, 0)
+visible = false
+modulate = Color(1, 0.8039216, 0, 1)
+pixel_size = 0.001
+texture = ExtResource("4_yw30f")
+
+[node name="HitSprite" type="Sprite3D" parent="." unique_id=1400218153]
+transform = Transform3D(1, 4.371139e-08, 4.371139e-08, -4.371139e-08, -4.371139e-08, 1, 4.371139e-08, -1, -4.3711385e-08, 0, 0, 0)
+modulate = Color(0.39607844, 1, 1, 0)
+pixel_size = 0.005
+texture = ExtResource("4_yw30f")
+
+[node name="DeathParticles" type="GPUParticles3D" parent="." unique_id=654699597]
+emitting = false
+lifetime = 0.25
+process_material = SubResource("ParticleProcessMaterial_boad6")
+draw_pass_1 = SubResource("PlaneMesh_rgyib")
+draw_skin = SubResource("Skin_hg6s5")
+
+[connection signal="area_entered" from="PlayerHitbox" to="." method="_on_player_hitbox_area_entered"]
+[connection signal="area_exited" from="Graze" to="." method="_on_graze_area_exited"]

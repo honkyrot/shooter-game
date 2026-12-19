@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://player_weapons/bomb_shockwave.gd" id="1_bomb"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bomb"]
+transparency = 1
+albedo_color = Color(0.25, 0.9, 1.0, 0.55)
+emission_enabled = true
+emission = Color(0.25, 0.9, 1.0, 1)
+emission_energy_multiplier = 4.0
+
+[sub_resource type="TorusMesh" id="TorusMesh_bomb"]
+material = SubResource("StandardMaterial3D_bomb")
+inner_radius = 0.85
+outer_radius = 1.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_bomb"]
+radius = 1.0
+
+[node name="BombShockwave" type="Area3D"]
+collision_layer = 2
+collision_mask = 12
+script = ExtResource("1_bomb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("TorusMesh_bomb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_bomb")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
